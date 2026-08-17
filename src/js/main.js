@@ -277,13 +277,6 @@ async function openMealDetails(id) {
       instructionsHtml += "<p>" + (j + 1) + ". " + meal.instructions[j] + "</p>";
     }
 
-    var videoHtml = "<p>No preparation video is available for this recipe.</p>";
-
-    if (meal.youtube != "") {
-      var video = meal.youtube.replace("watch?v=", "embed/");
-      videoHtml = "<iframe src='" + video + "' class='w-full aspect-video' frameborder='0' allowfullscreen></iframe>";
-    }
-
     document.getElementById("meal-details").innerHTML = "<div class='max-w-7xl mx-auto'>" +
       "<button id='back-to-meals-btn' class='mb-6'>Back to Recipes</button>" +
       "<img src='" + meal.thumbnail + "' class='w-full h-80 object-cover rounded-2xl mb-4' alt='" + meal.name + "'>" +
@@ -294,7 +287,6 @@ async function openMealDetails(id) {
       "<div class='lg:col-span-2 space-y-8'>" +
       "<div class='bg-white rounded-2xl shadow-lg p-6'><h2 class='text-xl font-bold mb-4'>Ingredients</h2>" + ingredientsHtml + "</div>" +
       "<div class='bg-white rounded-2xl shadow-lg p-6'><h2 class='text-xl font-bold mb-4'>Instructions</h2>" + instructionsHtml + "</div>" +
-      "<div class='bg-white rounded-2xl shadow-lg p-6'><h2 class='text-xl font-bold mb-4'>Video Tutorial</h2>" + videoHtml + "</div>" +
       "</div>" +
       "<div class='bg-white rounded-2xl shadow-lg p-6 h-fit'><h2 class='text-xl font-bold mb-4'>Nutrition Facts (per serving)</h2>" +
       "<p class='text-4xl font-bold text-emerald-600 mb-3'>" + nutrition.calories.toFixed(0) + " cal</p>" +
